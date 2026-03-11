@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mema 💜</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f8f0ff 0%, #e6d5ff 50%, #d8baff 100%);
+            background-attachment: fixed;
+            color: #4a2c5a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* HEAVY RAINING EMOJIS */
+        .heart-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.2rem;
+            color: rgba(230, 190, 255, 0.7);
+            user-select: none;
+            animation: floatDown linear infinite;
+            top: -10vh;
+        }
+
+        @keyframes floatDown {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* main cozy card */
+        .cozy-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 48px 48px 48px 48px;
+            box-shadow: 0 25px 40px -10px rgba(160, 100, 200, 0.4), 0 0 0 2px rgba(255, 255, 255, 0.8) inset;
+            width: 100%;
+            max-width: 800px;
+            padding: 36px 24px;
+            z-index: 10;
+            position: relative;
+            border: 1px solid rgba(255, 220, 255, 0.7);
+            transition: all 0.2s ease;
+        }
+
+        /* header with name */
+        .header-title {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header-title h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #7d4b9c;
+            text-shadow: 2px 2px 0 #f3e5ff, 4px 4px 0 rgba(230, 200, 255, 0.7);
+            letter-spacing: -0.5px;
+            word-break: break-word;
+        }
+
+        .header-title i {
+            color: #b280d9;
+            font-size: 2.5rem;
+            margin: 0 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); color: #d9b0ff; }
+            100% { transform: scale(1); }
+        }
+
+        /* Image area - ONE JPG image (no caption) */
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0 20px;
+        }
+
+        .image-item {
+            max-width: 300px;
+            width: 100%;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px -8px rgba(120, 60, 140, 0.5);
+            background: #faf3ff;
+            border: 3px solid white;
+        }
+
+        .image-item img {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* message zone (flirty messages) */
+        .nice-words-box {
+            background: rgba(255, 245, 255, 0.8);
+            border-radius: 60px;
+            padding: 28px 20px;
+            margin: 25px 0 30px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(170, 120, 200, 0.3);
+            border: 2px dashed #d9b0ff;
+            transition: all 0.3s ease;
+        }
+
+        .nice-words-box p {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #5b3e70;
+            min-height: 4rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .emoji-deco {
+            font-size: 2rem;
+            letter-spacing: 8px;
+            opacity: 0.7;
+        }
+
+        /* BUTTONS - NO EMOJIS IN TEXT */
+        .button-panel {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0 25px;
+        }
+
+        .love-button {
+            background: linear-gradient(145deg, #f3e5ff, #e2c9ff);
+            border: none;
+            border-radius: 120px;
+            padding: 18px 42px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4f2d6b;
+            box-shadow: 0 15px 20px -8px #b692d9, 0 4px 0 0 #ffffff inset, 0 -2px 0 0 #d0b0e8 inset;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 2px solid white;
+            flex: 1 1 200px;
+            min-width: 220px;
+        }
+
+        .love-button i {
+            font-size: 2.2rem;
+            color: #b266d6;
+        }
+
+        .love-button:active {
+            transform: translateY(6px);
+            box-shadow: 0 6px 10px -4px #a67ac4, 0 2px 0 0 #ffffff inset;
+        }
+
+        .love-button:hover {
+            background: linear-gradient(145deg, #fcf0ff, #ebd4ff);
+            box-shadow: 0 18px 22px -8px #c4a0e6;
+        }
+
+        /* music row - with your-song.mp3 */
+        .music-section {
+            background: rgba(255, 250, 255, 0.7);
+            border-radius: 100px;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            border: 1px solid white;
+        }
+
+        .music-label {
+            font-weight: 600;
+            color: #6b3f8c;
+            font-size: 1.3rem;
+        }
+
+        .music-label i {
+            margin-right: 6px;
+            color: #a96fcf;
+        }
+
+        /* simple audio player */
+        audio {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 50px;
+            background: #f5e6ff;
+        }
+
+        /* footer note - NO EMOJIS */
+        .footer-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #7a5899;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .header-title h1 {
+                font-size: 2.5rem;
+            }
+            .nice-words-box p {
+                font-size: 1.5rem;
+            }
+            .love-button {
+                font-size: 1.5rem;
+                padding: 15px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TONS OF EMOJIS RAINING -->
+    <div class="heart-rain" id="heartRain"></div>
+
+    <!-- main cozy purple card -->
+    <div class="cozy-card">
+        <div class="header-title">
+            <h1>
+                <i class="fas fa-heart"></i> Mema <i class="fas fa-heart"></i>
+            </h1>
+            <div style="font-size: 1.8rem; color:#a974bc;">i love you baby girl 💜</div>
+        </div>
+
+        <!-- ONE JPG IMAGE - NO CAPTION -->
+        <div class="image-container">
+            <div class="image-item">
+                <img src="your-image.jpg" alt="Mema" onerror="this.src='https://via.placeholder.com/300x300/ecd9ff/814ab3?text=Mema'">
+                <!-- no caption -->
+            </div>
+        </div>
+
+        <!-- MESSAGE AREA -->
+        <div class="nice-words-box" id="niceWordsBox">
+            <p id="niceMessage">you're so cute</p>
+            <div class="emoji-deco">💜 ✨ 💜</div>
+        </div>
+
+        <!-- BUTTONS - NO EMOJIS IN TEXT -->
+        <div class="button-panel">
+            <button class="love-button" id="hugButton">
+                <i class="fas fa-heart"></i> hug <i class="fas fa-heart"></i>
+            </button>
+            <button class="love-button" id="flirtyButton">
+                <i class="fas fa-star"></i> stuff i want you to know <i class="fas fa-star"></i>
+            </button>
+        </div>
+
+        <!-- music with your-song.mp3 -->
+        <div class="music-section">
+            <span class="music-label"><i class="fas fa-headphones-alt"></i> our song 💜</span>
+            <audio controls loop>
+                <source src="your-song.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+        </div>
+
+        <!-- footer - NO EMOJIS, just text -->
+        <div class="footer-note">
+            always here for you
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        (function() {
+            // -------------------- RAINING EMOJIS (TONS) --------------------
+            const rainContainer = document.getElementById('heartRain');
+            const TOTAL_HEARTS = 60;
+
+            const emojisArray = ['💜', '💜', '💜', '✨', '💕', '🌸', '💞', '💜', '💜', '✨', '💜', '🌸', '💕', '💜'];
+
+            for (let i = 0; i < TOTAL_HEARTS; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.style.left = Math.random() * 100 + '%';
+                const size = 1 + Math.random() * 1.8;
+                heart.style.fontSize = size + 'rem';
+                const duration = 8 + Math.random() * 18;
+                heart.style.animationDuration = duration + 's';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.textContent = emojisArray[Math.floor(Math.random() * emojisArray.length)];
+                heart.style.color = `rgba(180, 130, 255, ${0.3 + Math.random() * 0.5})`;
+                rainContainer.appendChild(heart);
+            }
+
+            // -------------------- FLIRTY MESSAGES DATABASE --------------------
+            const flirtyMessages = [
+                "you're so cute",
+                "wish i was with you right now",
+                "you look pretty today",
+                "thinking about your smile",
+                "i love your laugh",
+                "you're adorable",
+                "can't stop thinking about you",
+                "you make me smile",
+                "wish i could kiss you",
+                "you're so beautiful",
+                "i love the way you talk",
+                "your eyes are amazing",
+                "you're perfect",
+                "i miss your face",
+                "you're my favorite person",
+                "i love when you text me",
+                "you're so sweet",
+                "i cant wait to marry you",
+                "you're everything",
+                "i'm crazy about you"
+            ];
+
+            const messageElement = document.getElementById('niceMessage');
+            const flirtyBtn = document.getElementById('flirtyButton');
+            const hugBtn = document.getElementById('hugButton');
+
+            // Show a random flirty message when button clicked
+            flirtyBtn.addEventListener('click', function() {
+                const randomIndex = Math.floor(Math.random() * flirtyMessages.length);
+                messageElement.textContent = flirtyMessages[randomIndex];
+                // Add a little bounce effect
+                const wordsBox = document.querySelector('.nice-words-box');
+                wordsBox.style.transform = 'scale(1.02)';
+                setTimeout(() => wordsBox.style.transform = 'scale(1)', 150);
+            });
+
+            // EXACT HUG SYSTEM - with counter and infinite hugs
+            let hugCount = 0;
+            hugBtn.addEventListener('click', function() {
+                hugCount++;
+                
+                let hugMessage = "";
+                if (hugCount === 1) {
+                    hugMessage = "🫂 one big hug for you! 🫂";
+                } else if (hugCount === 2) {
+                    hugMessage = "🫂 another hug! and another! 🫂";
+                } else if (hugCount === 3) {
+                    hugMessage = "🫂 three hugs — you're surrounded! 🫂";
+                } else if (hugCount === 4) {
+                    hugMessage = "🫂 four!!! that's a hug party 🎉";
+                } else if (hugCount >= 5 && hugCount < 10) {
+                    hugMessage = `🫂 ${hugCount} hugs and counting!! 🫂`;
+                } else if (hugCount >= 10) {
+                    hugMessage = `💜 INFINITE HUGS FOR MEMA 💜 (${hugCount} so far!)`;
+                } else {
+                    hugMessage = "🫂 warm hug incoming! 🫂";
+                }
+
+                messageElement.textContent = hugMessage;
+
+                // button animation
+                hugBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => hugBtn.style.transform = 'scale(1)', 150);
+
+                // add extra heart
+                const extraHeart = document.createElement('div');
+                extraHeart.classList.add('heart');
+                extraHeart.style.left = '50%';
+                extraHeart.style.fontSize = '2.5rem';
+                extraHeart.style.animationDuration = '3s';
+                extraHeart.style.animationDelay = '0s';
+                extraHeart.style.color = '#ffb3ff';
+                extraHeart.textContent = '💜';
+                rainContainer.appendChild(extraHeart);
+                setTimeout(() => {
+                    if (extraHeart.parentNode) extraHeart.remove();
+                }, 3200);
+            });
+
+            // set initial flirty message on load
+            window.addEventListener('load', function() {
+                const randomIndex = Math.floor(Math.random() * flirtyMessages.length);
+                messageElement.textContent = flirtyMessages[randomIndex];
+            });
+        })();
+    </script>
+</body>
+</html>
